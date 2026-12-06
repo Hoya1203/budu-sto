@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUDU · 부산항 인보이스 STO — 부두에 묶인 돈을, 3일 안에</title>
+<meta name="description" content="부산항 배후단지 중소 물류기업의 외상 인보이스를 3중 대조로 검증해 Token-2022 증권토큰으로 유동화하고, 만기 화주 대금으로 자동 상환하는 Solana 기반 STO 플랫폼. 부산 블록체인 해커톤 2026 Track 01 Busan RWA 출품작.">
+<meta property="og:title" content="BUDU · 부산항 인보이스 STO">
+<meta property="og:description" content="부두에 묶인 운전자본을 72시간 안에 유동화한다. 부산항 물류 인보이스 RWA — Solana / Token-2022">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" data-nav="dashboard" aria-label="BUDU 홈">
+      <span class="brand-mark">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="25" height="25" stroke="#101b21"/>
+          <path d="M3 16.5c2.4 0 2.4-2.4 4.8-2.4s2.4 2.4 4.8 2.4 2.4-2.4 4.8-2.4 2.4 2.4 4.8 2.4" stroke="#0f5c4c" stroke-width="1.4"/>
+          <path d="M3 20.5c2.4 0 2.4-2.4 4.8-2.4s2.4 2.4 4.8 2.4 2.4-2.4 4.8-2.4 2.4 2.4 4.8 2.4" stroke="#0f5c4c" stroke-width="1.4" opacity="0.5"/>
+          <path d="M13 4.5v7M13 4.5l-3.2 3M13 4.5l3.2 3" stroke="#101b21" stroke-width="1.3"/>
+        </svg>
+        <span class="brand-word">BUDU</span>
+      </span>
+      <span class="brand-sub">부산항 인보이스 STO<br>Track 01 · Busan RWA</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 화면">
+      <button data-nav="dashboard" aria-current="page">대시보드</button>
+      <button data-nav="issue">발행 · 3중 검증</button>
+      <button data-nav="invest">투자 · 청약</button>
+      <button data-nav="settle">만기 · 정산</button>
+      <button data-nav="compliance">컴플라이언스</button>
+      <button data-nav="arch">구조</button>
+    </nav>
+    <span class="netstamp" id="netstamp">SIMULATED · DEVNET 미배포</span>
+  </div>
+</header>
+
+<main>
+  <section class="view active" id="view-dashboard" aria-labelledby="h-dashboard"></section>
+  <section class="view" id="view-issue" aria-labelledby="h-issue"></section>
+  <section class="view" id="view-invest" aria-labelledby="h-invest"></section>
+  <section class="view" id="view-settle" aria-labelledby="h-settle"></section>
+  <section class="view" id="view-compliance" aria-labelledby="h-compliance"></section>
+  <section class="view" id="view-arch" aria-labelledby="h-arch"></section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <p><b>BUDU</b> — 부산 블록체인 해커톤 2026 · Track 01 Busan RWA 출품 프로토타입.
+      화면의 기업명·금액·지갑은 모두 시나리오용 가상 데이터이며, 온체인 기록은 브라우저에서 계산한
+      시뮬레이션이고 실제 Solana 트랜잭션이 아닙니다. 투자 권유가 아닙니다.</p>
+    <p class="mono">BUDU / 2026.12 · 부산광역시 북구</p>
+  </div>
+</footer>
+
+<div class="demobar" id="demobar" hidden>
+  <div class="demobar-in">
+    <span class="d-step" id="d-step">1 / 6</span>
+    <span class="d-text" id="d-text"></span>
+    <button id="d-prev">이전</button>
+    <button id="d-next" class="solid">다음 →</button>
+    <button id="d-close" aria-label="시연 가이드 닫기">✕</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

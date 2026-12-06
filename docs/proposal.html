@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>BUDU — 부산항 인보이스 STO · 예선 기획서</title>
+<style>
+  @font-face { font-family:"Pretendard"; src:url("../site/assets/fonts/Pretendard-Regular.woff2") format("woff2"); font-weight:400; }
+  @font-face { font-family:"Pretendard"; src:url("../site/assets/fonts/Pretendard-Medium.woff2") format("woff2"); font-weight:500; }
+  @font-face { font-family:"Pretendard"; src:url("../site/assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); font-weight:600; }
+  @font-face { font-family:"Pretendard"; src:url("../site/assets/fonts/Pretendard-Bold.woff2") format("woff2"); font-weight:700; }
+  @font-face { font-family:"Pretendard"; src:url("../site/assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); font-weight:800; }
+
+  @page { size: A4; margin: 14mm 15mm 13mm 15mm; }
+  :root{
+    --ink:#101b21; --ink2:#3d4b51; --ink3:#6c787d;
+    --rule:#cec6b4; --rule2:#ddd6c7;
+    --sea:#0f5c4c; --sea-wash:#e8efea;
+    --coral:#b4412a; --gold:#8f6a1c;
+    --paper:#fbf9f4;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard",-apple-system,"Malgun Gothic",sans-serif;
+    color:var(--ink); font-size:10pt; line-height:1.68; background:#fff;
+    word-break:keep-all; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .page{padding:0}
+  .page + .page{page-break-before:always}
+
+  /* cover */
+  .cover{ height:247mm; display:flex; flex-direction:column; justify-content:space-between; }
+  .cover-top{ border-bottom:1px solid var(--ink); padding-bottom:10px; display:flex; justify-content:space-between; align-items:baseline; }
+  .cover-brand{ font-weight:800; font-size:22pt; letter-spacing:.18em; }
+  .cover-brand span{ color:var(--sea); }
+  .cover-meta{ font-size:8pt; letter-spacing:.12em; color:var(--ink3); text-transform:uppercase; text-align:right; line-height:1.7 }
+  .cover-title{ font-size:34pt; font-weight:800; line-height:1.18; letter-spacing:-.035em; margin:0; }
+  .cover-title em{ font-style:normal; color:var(--sea); }
+  .cover-sub{ font-size:12pt; color:var(--ink2); margin-top:14px; max-width:150mm; line-height:1.7 }
+  .cover-facts{ display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+  .cover-facts div{ padding:10px 10px 10px 0; border-right:1px solid var(--rule2); }
+  .cover-facts div:last-child{ border-right:0 }
+  .cover-facts dt{ font-size:7.5pt; letter-spacing:.1em; color:var(--ink3); text-transform:uppercase }
+  .cover-facts dd{ margin:4px 0 0; font-family:ui-monospace,"SFMono-Regular",monospace; font-size:12pt; font-weight:600 }
+  .cover-foot{ font-size:8.5pt; color:var(--ink3) }
+
+  /* headings */
+  h1{ font-size:19pt; font-weight:800; letter-spacing:-.03em; margin:0 0 6px; line-height:1.25 }
+  h2{ font-size:12.5pt; font-weight:800; margin:22px 0 8px; letter-spacing:-.02em }
+  h3{ font-size:10.5pt; font-weight:700; margin:14px 0 4px }
+  p{ margin:0 0 7px }
+  .lead{ font-size:10.5pt; color:var(--ink2) }
+  .eyebrow{ font-size:7.5pt; letter-spacing:.18em; text-transform:uppercase; color:var(--ink3); font-weight:600 }
+  .sec-head{ border-bottom:1px solid var(--ink); padding-bottom:7px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px }
+  .sec-head .no{ font-family:ui-monospace,monospace; font-size:8pt; color:var(--sea) }
+  .muted{ color:var(--ink3) }
+  .small{ font-size:8.5pt }
+
+  table{ width:100%; border-collapse:collapse; font-size:8.8pt; margin:8px 0 10px }
+  th{ text-align:left; font-size:7.5pt; letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); font-weight:600; padding:5px 6px 5px 0; border-bottom:1px solid var(--ink) }
+  td{ padding:5px 6px 5px 0; border-bottom:1px solid var(--rule2); vertical-align:top }
+  td.r,th.r{ text-align:right }
+  .num{ font-family:ui-monospace,"SFMono-Regular",monospace; font-variant-numeric:tabular-nums }
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px }
+  .card{ border:1px solid var(--rule); padding:10px 12px; background:var(--paper) }
+  .card h3{ margin-top:0 }
+  .kpi-row{ display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); margin:8px 0 12px }
+  .kpi{ padding:8px 8px 8px 0; border-right:1px solid var(--rule2) }
+  .kpi:last-child{ border-right:0 }
+  .kpi .k{ font-size:7.5pt; letter-spacing:.08em; color:var(--ink3); text-transform:uppercase }
+  .kpi .v{ font-family:ui-monospace,monospace; font-size:14pt; font-weight:600; letter-spacing:-.02em }
+  .kpi .n{ font-size:7.5pt; color:var(--ink3) }
+
+  .callout{ border-left:2px solid var(--sea); background:var(--sea-wash); padding:8px 10px; font-size:9pt; margin:8px 0 }
+  .note{ font-size:8pt; color:var(--ink3); line-height:1.6 }
+  .quote{ font-size:11pt; line-height:1.6; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:12px 0; margin:12px 0; font-weight:600 }
+  .quote em{ font-style:normal; color:var(--sea) }
+  ol,ul{ margin:4px 0 8px; padding-left:16px }
+  li{ margin-bottom:3px }
+  .flow{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--ink); margin:10px 0 }
+  .flow > div{ padding:8px 9px; border-right:1px solid var(--rule2) }
+  .flow > div:last-child{ border-right:0 }
+  .flow .n{ font-family:ui-monospace,monospace; font-size:7pt; color:var(--sea); letter-spacing:.1em }
+  .flow h3{ font-size:9pt; margin:3px 0 }
+  .flow p{ font-size:8pt; color:var(--ink3); margin:0; line-height:1.55 }
+  .band{ background:var(--ink); color:#f4f1e9; padding:12px 14px; margin:14px 0 }
+  .band h2{ margin:0 0 4px; color:#fff; font-size:11pt }
+  .band p{ margin:0; color:#cfd9d5; font-size:9pt }
+  .tag{ display:inline-block; font-family:ui-monospace,monospace; font-size:7pt; border:1px solid var(--rule); padding:1px 5px; margin:0 3px 3px 0; color:var(--ink2) }
+  .foot{ margin-top:14px; border-top:1px solid var(--rule2); padding-top:6px; font-size:7.5pt; color:var(--ink3); display:flex; justify-content:space-between }
+  .avoid{ page-break-inside:avoid }
+</style>
+</head>
+<body>
+
+<!-- ============ 표지 ============ -->
+<section class="page cover">
+  <div>
+    <div class="cover-top">
+      <div class="cover-brand">BUDU<span>.</span></div>
+      <div class="cover-meta">Busan Blockchain Hackathon 2026<br>Track 01 · Busan RWA<br>온라인 예선 제출물</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <p class="eyebrow">부산항 인보이스 STO</p>
+      <h1 class="cover-title">부두에 묶인 돈을,<br><em>3일</em> 안에.</h1>
+      <p class="cover-sub">부산항 배후단지 물류기업의 외상 인보이스를 3중 대조로 검증해
+        Token-2022 증권토큰으로 유동화하고, 만기에는 화주 대금으로 자동 상환하는
+        Solana 기반 STO 플랫폼.</p>
+    </div>
+  </div>
+  <div>
+    <dl class="cover-facts">
+      <div><dt>유동화 대상</dt><dd>부산항 물류 인보이스</dd></div>
+      <div><dt>회수 목표</dt><dd>72시간 이내</dd></div>
+      <div><dt>온체인</dt><dd>Solana · Token-2022</dd></div>
+      <div><dt>참가</dt><dd>개인 · 이주호</dd></div>
+    </dl>
+    <p class="cover-foot">2026.12.06 기준 · 제출 마감 2026.12.09 · 데모데이 2026.12.15 부산 BIFC TWO 22층<br>
+      본 문서의 기업·금액·지갑은 시나리오용 가상 데이터이며, 온체인 기록은 브라우저 시뮬레이션입니다.</p>
+  </div>
+</section>
+
+<!-- ============ 1. 요약 ============ -->
+<section class="page">
+  <div class="sec-head"><div><p class="eyebrow">Executive summary</p><h1>한 장 요약</h1></div><span class="no">01</span></div>
+
+  <p class="quote">부산항은 연 <em>2,488만 TEU</em>를 처리하는 국내 물동량의 77%다.
+  그 항만을 떠받치는 물류기업들은 대금을 <em>60~90일</em> 뒤에 받는다. BUDU는 그 간격을 3일로 줄인다.</p>
+
+  <div class="grid2">
+    <div>
+      <h2>문제</h2>
+      <p>부산항 배후단지의 포워딩·냉동창고·연안해운 기업은 화주 대기업에 운송 용역을 제공하고
+        60~90일 뒤 대금을 받는다. 그 사이 유류·인건비·터미널 비용은 먼저 나간다. 은행은 매출채권을
+        담보로 잡지 않으려 하고, 사채로 가면 연 20%를 넘는다. 성수기 선복을 못 잡는 손실이 매출 손실로 이어진다.</p>
+      <h2>해결</h2>
+      <p>BUDU는 인보이스를 <b>전자세금계산서 · 선하증권(B/L) · 터미널 반출입 기록</b> 3개 출처로 대조해
+        거래의 실재를 확인하고, 그 채권을 1만 원 단위 Token-2022 증권토큰으로 쪼개 투자자에게 판다.
+        만기에는 화주 대금이 에스크로에 들어오는 즉시 투자자별 원리금이 자동 지급되고 토큰은 소각된다.</p>
+      <h2>차별점</h2>
+      <ul>
+        <li><b>검증이 상품</b>: 금액이 아니라 거래의 증거를 본다. 3중 대조가 통과해야 발행된다.</li>
+        <li><b>규제를 코드로</b>: KYC·투자한도·보유상한·전매제한을 TransferHook이 온체인에서 강제한다.</li>
+        <li><b>만기 14~40일</b>: 조각투자 상품 중 가장 짧은 회전. 투자자는 짧은 자금으로 반복 수익.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>핵심 수치 (시나리오)</h2>
+      <table>
+        <tr><td>발행 물류기업</td><td class="r num">3개사</td></tr>
+        <tr><td>발행 인보이스</td><td class="r num">7건</td></tr>
+        <tr><td>유동화 잔액</td><td class="r num">2.61억 원</td></tr>
+        <tr><td>평균 할인율(연)</td><td class="r num">11.4%</td></tr>
+        <tr><td>평균 잔여 만기</td><td class="r num">18일</td></tr>
+        <tr><td>정산 통화</td><td class="r num">USDC</td></tr>
+      </table>
+
+      <h2>지금 되는 이유</h2>
+      <p class="small">2027년 2월 4일 개정 전자증권법·자본시장법이 시행된다(금융위 정책방향, 2026-12-01 보도).
+        토큰증권이 제도권에 들어오고, 부산은 2019년 블록체인 규제자유특구로 지정돼 있다.
+        제도가 열리는 시점에 <b>가장 검증하기 쉬운 실물자산</b>을 붙이는 것이 BUDU의 포지션이다.</p>
+
+      <div class="callout">
+        <b>현재 상태</b> — 웹 MVP 6개 화면이 동작합니다. 발행→청약→정산→컴플라이언스 시연이
+        한 세션에서 이어지고, KYC 미완료 지갑으로의 전송은 실제로 거부됩니다.
+        Anchor 프로그램은 설계·코드까지 작성했고 빌드·감사 전입니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>BUDU · 부산항 인보이스 STO</span><span>01 / 09</span></div>
+</section>
+
+<!-- ============ 2. 문제 ============ -->
+<section class="page">
+  <div class="sec-head"><div><p class="eyebrow">Problem</p><h1>돈이 묶이는 90일</h1></div><span class="no">02</span></div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="k">부산항 물동량</div><div class="v">2,488만</div><div class="n">TEU · 2025년</div></div>
+    <div class="kpi"><div class="k">국내 비중</div><div class="v">77%</div><div class="n">전국 항만 대비</div></div>
+    <div class="kpi"><div class="k">화주 결제 주기</div><div class="v">60~90일</div><div class="n">중소 물류기업 체감</div></div>
+    <div class="kpi"><div class="k">사채 조달 금리</div><div class="v">20%+</div><div class="n">담보 없는 단기</div></div>
+  </div>
+
+  <h2>구조적인 문제</h2>
+  <p>부산항 배후단지의 물류기업은 대부분 종업원 30~60명 규모다. 매출은 크지만 자산은 창고·차량·인력이고,
+    화주는 대기업이다. 운송이 끝나도 세금계산서 발행 후 60~90일이 지나야 입금된다. 그 사이
+    유류대·인건비·터미널 사용료·보험료는 30일 안에 나간다. <b>매출은 늘어나는데 현금은 줄어드는</b>
+    전형적인 성수기 구조다.</p>
+  <p>이 간격을 메우는 지금의 수단은 두 가지뿐이다. 은행의 외상매출채권 할인은 화주 신용과 담보를 요구하고
+    심사에 2~3주가 걸린다. 그 시간이면 선복은 이미 팔렸다. 두 번째는 사채다. 빠르지만 연 20%를 넘고,
+    한 번 붙으면 떼어내기 어렵다.</p>
+
+  <h2>왜 지금은 안 되고, 무엇이 막고 있나</h2>
+  <table>
+    <thead><tr><th>이해관계자</th><th>지금 하는 일</th><th>막히는 이유</th></tr></thead>
+    <tbody>
+      <tr><td><b>물류기업</b></td><td>은행 할인, 사채</td><td>담보 부족·심사 기간·높은 금리</td></tr>
+      <tr><td><b>은행</b></td><td>화주 신용 위주 대출</td><td>인보이스 진위 확인 비용이 건당 수십만 원</td></tr>
+      <tr><td><b>투자자</b></td><td>예금·MMF·부동산 조각투자</td><td>20~40일 짧은 우량 채권 상품이 없음</td></tr>
+      <tr><td><b>화주</b></td><td>90일 후 지급</td><td>바꿀 유인이 없음 (운전자본을 물류기업이 부담)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>핵심 통찰</h2>
+  <p class="quote">인보이스는 <em>이미 확정된 현금흐름</em>이다. 문제는 그 사실을 <em>싸게 증명할 수 없다</em>는 것이었다.
+    증명 비용이 거래 금액보다 작아지면, 이 채권은 상품이 된다.</p>
+  <p>전자세금계산서는 국세청 API로, B/L은 선사 EDI로, 컨테이너 반출입은 터미널 TOS로 이미 데이터가 존재한다.
+    세 데이터를 한 번 맞춰 보는 비용이 건당 1만 원 아래로 내려가면, 액면 5,000만~1억 원짜리 채권을
+    1만 원 단위로 쪼개 파는 것이 성립한다. BUDU는 그 비용을 낮추는 것에서 출발한다.</p>
+
+  <div class="foot"><span>출처: 부산항만공사 항만운영통계(2025), 해양수산부 보도자료(2025-01-23). 결제 주기·금리는 현장 가정으로, 실사 인터뷰로 검증 예정.</span><span>02 / 09</span></div>
+</section>
+
+<!-- ============ 3. 해결 ============ -->
+<section class="page">
+  <div class="sec-head"><div><p class="eyebrow">Solution</p><h1>네 단계로 도는 제품</h1></div><span class="no">03</span></div>
+
+  <div class="flow">
+    <div><span class="n">01 / VERIFY</span><h3>3중 대조</h3><p>세금계산서·B/L·터미널 기록의 금액·수량·일자를 맞춘다. 하나라도 어긋나면 발행 불가.</p></div>
+    <div><span class="n">02 / ISSUE</span><h3>증권토큰 발행</h3><p>인보이스 1건 = 민트 1개. 1 토큰 = 1만 원 액면. Token-2022 익스텐션 4종 부착.</p></div>
+    <div><span class="n">03 / SUBSCRIBE</span><h3>소액 청약</h3><p>투자자는 할인된 매입가를 USDC로 낸다. 청약도 훅을 통과해야 성립한다.</p></div>
+    <div><span class="n">04 / SETTLE</span><h3>자동 상환</h3><p>화주 대금이 에스크로에 들어오면 원리금 지급 후 토큰 소각. T+0.</p></div>
+  </div>
+
+  <h2>사용자별로 무엇이 달라지나</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>물류기업</h3>
+      <p class="small">인보이스 업로드 → 3일 안에 현금. 할인율은 연 9.8~13.2%로 사채의 절반.
+        만기 정산 이력이 쌓이면 다음 발행 할인율이 내려간다.</p>
+    </div>
+    <div class="card">
+      <h3>투자자</h3>
+      <p class="small">1만 원부터. 만기 14~40일. 연 11% 안팎. 만기 전 매도도 가능(훅 통과 시).
+        원금 손실 위험은 화주 부도이며, 위험 고지와 신용등급이 함께 표시된다.</p>
+    </div>
+    <div class="card">
+      <h3>증권사·발행사</h3>
+      <p class="small">중개·발행 주체는 기존 인가기관. BUDU는 검증·발행·정산 인프라와
+        온체인 프로그램을 제공하는 B2B2C 파트너.</p>
+    </div>
+  </div>
+
+  <h2>화면 (동작하는 MVP)</h2>
+  <table>
+    <thead><tr><th>화면</th><th>하는 일</th><th>심사 포인트</th></tr></thead>
+    <tbody>
+      <tr><td><b>대시보드</b></td><td>인보이스 장부·KPI·온체인 원장</td><td>해시가 연결된 이벤트 원장</td></tr>
+      <tr><td><b>발행</b></td><td>3중 대조 애니메이션 후 민트 생성</td><td>검증 없이는 발행 버튼이 잠김</td></tr>
+      <tr><td><b>투자</b></td><td>지갑 선택·금액 입력·정산서 미리보기</td><td>한도 초과 시 청약 차단</td></tr>
+      <tr><td><b>정산</b></td><td>화주 입금 → 투자자별 분배 → 소각</td><td>액면·수수료·잔액이 맞아떨어짐</td></tr>
+      <tr><td><b>컴플라이언스</b></td><td>전송 시뮬레이터·정책 파라미터</td><td>KYC 없는 지갑으로 전송 시 실패</td></tr>
+      <tr><td><b>구조</b></td><td>계정 구조·훅 코드·수익 구조</td><td>기술 설명이 코드로 확인됨</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>시연 시나리오 (3분)</b> — ① 대시보드에서 문제 확인 → ② 3중 대조 실행 → ③ 발행 →
+    ④ 청약(김서연) → ⑤ 만기 정산 → ⑥ KYC 미완료 지갑으로 전송 시도 → 훅이 거부.
+    마지막 장면이 이 제품의 요약입니다. <b>규제는 심사가 아니라 코드에 있습니다.</b>
+  </div>
+
+  <div class="foot"><span>데모: 저장소 `site/index.html` (무빌드·오프라인 동작)</span><span>03 / 09</span></div>
+</section>
+
+<!-- ============ 4. 왜 부산 · 왜 솔라나 ============ -->
+<section class="page">
+  <div class="sec-head"><div><p class="eyebrow">Why Busan · Why Solana</p><h1>왜 부산이고, 왜 솔라나인가</h1></div><span class="no">04</span></div>
+
+  <h2>왜 부산인가</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><b>물동량</b> — 부산항은 2025년 2,488만 TEU, 국내 항만 물동량의 77%. 배후단지에 포워딩·창고·연안해운이 밀집해 있다.</li>
+        <li><b>제도</b> — 2019년 블록체인 규제자유특구 지정. 부산시·부산테크노파크가 블록체인 허브와 실증 사업을 운영한다.</li>
+        <li><b>금융</b> — 문현금융단지(BIFC)에 증권·금융 인프라가 모여 있고, DB증권이 STO 사업을 추진 중이다.</li>
+        <li><b>데이터</b> — 부산항만공사·터미널 운영사의 반출입 데이터가 지역 안에 있다. 검증에 필요한 원천이 한 도시에 있다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>부산이 아니면 안 되는 이유</h3>
+      <p class="small">인보이스 유동화는 어디서나 가능하다. 그러나 <b>3중 대조</b>는 항만 데이터 접근이 필요하고,
+        그 데이터는 부산항에 집중돼 있다. BUDU는 "부산항 전용 검증기"를 먼저 만들고, 인천·광양으로 확장한다.
+        지역 특화가 곧 진입장벽이다.</p>
+    </div>
+  </div>
+
+  <h2>왜 솔라나인가</h2>
+  <table>
+    <thead><tr><th>요건</th><th>솔라나가 주는 것</th><th>대안 체인의 문제</th></tr></thead>
+    <tbody>
+      <tr><td>증권 요건을 토큰 계층에서 강제</td><td>Token-2022 TransferHook · DefaultAccountState · PermanentDelegate</td><td>ERC-20은 앱 레벨 구현 → 감사·우회 리스크</td></tr>
+      <tr><td>1만 원 청약의 경제성</td><td>트랜잭션 수수료 수 원 수준</td><td>L1 수수료가 수익을 잠식</td></tr>
+      <tr><td>T+0 정산 약속</td><td>400ms 슬롯, 1~2초 확정</td><td>확정 지연이 상환 약속을 흔든다</td></tr>
+      <tr><td>생태계 연결</td><td>USDC·DeFi·지갑 표준</td><td>스테이블 결제 유동성 부족</td></tr>
+    </tbody>
+  </table>
+
+  <div class="band">
+    <h2>한 문장으로</h2>
+    <p>부산항의 데이터로 검증하고, 솔라나의 토큰 표준으로 규제를 강제하고, 증권사의 인가로 판다.
+      BUDU는 그 셋을 잇는 인프라다.</p>
+  </div>
+
+  <h2>시장 규모 (가정 기반 추정)</h2>
+  <table>
+    <thead><tr><th>구분</th><th>산식</th><th class="r">규모</th></tr></thead>
+    <tbody>
+      <tr><td>TAM · 부산항 물류 인보이스</td><td>배후단지·포워딩 물류기업 400곳 × 월 6건 × 액면 6,000만 원</td><td class="r">연 1조 7,280억 원</td></tr>
+      <tr><td>SAM · 초기 3개 구역</td><td>신선대·감천·영도 120곳 × 월 4건 × 6,000만 원</td><td class="r">연 3,456억 원</td></tr>
+      <tr><td>SOM · 1년차</td><td>20곳 × 월 4건 × 6,000만 원</td><td class="r">월 48억 원 유동화</td></tr>
+    </tbody>
+  </table>
+  <p class="note">기업 수·건수·평균 액면은 공개 통계가 아니라 현장 가정이다. 부산항만공사 배후단지 입주 현황과
+    물류기업 실사로 1개월 내 보정한다. 시장 규모는 이 가정에 선형으로 비례한다.</p>
+
+  <div class="foot"><span>출처: 부산항만공사 통계(2025), 부산광역시 블록체인 규제자유특구 고시(2019)</span><span>04 / 09</span></div>
+</section>
+
+<!-- ============ 5. 기술 ============ -->
+<section class="page">
+  <div class="sec-head"><div><p class="eyebrow">Technology</p><h1>오프체인 검증, 온체인 권리</h1></div><span class="no">05</span></div>
+
+  <table>
+    <thead><tr><th>계정 (PDA)</th><th>시드</th><th>저장 내용</th></tr></thead>
+    <tbody>
+      <tr><td class="num">ComplianceConfig</td><td class="num">["compliance"]</td><td>KYC 필수·연간 한도·보유 상한·락업일</td></tr>
+      <tr><td class="num">IssuerRecord</td><td class="num">["issuer", authority]</td><td>발행사, 사업자번호 해시, 정산 계좌, 상환 이력</td></tr>
+      <tr><td class="num">InvoiceReceipt</td><td class="num">["invoice", hash]</td><td>원본 해시, 3중 대조 결과, 신용 점수, 상태</td></tr>
+      <tr><td class="num">EscrowVault</td><td class="num">["escrow", hash]</td><td>화주 USDC 입금 계정 (프로그램만 서명)</td></tr>
+      <tr><td class="num">InvestorRecord</td><td class="num">["investor", wallet]</td><td>지갑별 KYC·등급·연 누계</td></tr>
+      <tr><td class="num">Mint (Token-2022)</td><td>—</td><td>증권토큰, 익스텐션 4종</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Token-2022 익스텐션 4종</h2>
+  <table>
+    <thead><tr><th>익스텐션</th><th>역할</th><th>없으면</th></tr></thead>
+    <tbody>
+      <tr><td>TransferHook</td><td>모든 전송에서 KYC·한도·보유상한·락업 검사</td><td>서버 검사 → 우회 가능</td></tr>
+      <tr><td>DefaultAccountState(Frozen)</td><td>KYC 전 지갑 동결</td><td>수령 후 사후 회수</td></tr>
+      <tr><td>PermanentDelegate</td><td>정산·법적 회수 시 발행자가 소각</td><td>개인키 통제 필요</td></tr>
+      <tr><td>MetadataPointer</td><td>증권 정보(자산·만기·ISIN)를 민트에 내장</td><td>외부 레지스트리 의존</td></tr>
+    </tbody>
+  </table>
+
+  <h2>핵심 코드 — 전송 훅</h2>
+<pre class="code" style="background:#14202a;color:#d7e5df;padding:8px 10px;font-family:ui-monospace,monospace;font-size:7.6pt;line-height:1.6;overflow:hidden;border-radius:2px">pub fn transfer_hook(ctx: Context&lt;TransferHook&gt;, amount: u64) -&gt; Result&lt;()&gt; {
+    let cfg = &amp;ctx.accounts.config;
+    let src = &amp;ctx.accounts.source_record;
+    let dst = &amp;ctx.accounts.destination_record;
+    if cfg.kyc_required {
+        require!(src.kyc, BuduError::SenderKycRequired);
+        require!(dst.kyc, BuduError::RecipientKycRequired);
+    }
+    if dst.grade == Grade::Retail {
+        require!(dst.ytd_invested + amount &lt;= cfg.retail_annual_limit, BuduError::RetailLimitExceeded);
+    }
+    let cap = ctx.accounts.mint.supply * cfg.holder_cap_bps as u64 / 10_000;
+    require!(ctx.accounts.destination.amount + amount &lt;= cap, BuduError::HolderCapExceeded);
+    Ok(())
+}</pre>
+  <p class="note">전체 프로그램은 <span class="num">programs/budu_sto/src/lib.rs</span>에 있다 (약 600줄, Anchor 0.30 기준).
+    빌드·감사 전이며, 데모데이 이후 Sec3/OtterSec 감사를 계획한다.</p>
+
+  <h2>트랜잭션 흐름</h2>
+  <p class="small"><span class="num">create_invoice → score_invoice → open_subscription</span> 로 발행하고(검증 3/3 아니면 실패),
+    <span class="num">subscribe(face_amount)</span> 는 USDC 결제와 토큰 이동을 한 트랜잭션에 묶는다(훅 통과 필수).
+    <span class="num">settle_invoice(remaining)</span> 는 에스크로 잔액을 확인한 뒤 투자자별 원리금을 지급하고,
+    <span class="num">burn_settled()</span> 가 토큰을 소각한다.</p>
+
+  <div class="foot"><span>전체 코드·계정 명세: docs/ARCHITECTURE.md · programs/budu_sto/src/lib.rs</span><span>05 / 09</span></div>
+</section>
+
+<!-- ============ 6. 검증·신용·리스크 ============ -->
+<section class="page">
+  <div class="sec-head"><div><p class="eyebrow">Verification &amp; Risk</p><h1>위험을 어떻게 낮추는가</h1></div><span class="no">06</span></div>
+
+  <h2>3중 대조</h2>
+  <table>
+    <thead><tr><th>출처</th><th>확인</th><th>연동 방법</th><th>실패 시</th></tr></thead>
+    <tbody>
+      <tr><td>전자세금계산서</td><td>승인번호·공급가액·거래처·작성일</td><td>국세청 홈택스 API (사업자 인증)</td><td>발행 차단</td></tr>
+      <tr><td>선하증권 / 운송 증빙</td><td>B/L 번호·선적일·컨테이너 수량</td><td>선사·포워더 EDI/API</td><td>발행 차단</td></tr>
+      <tr><td>터미널 반출입</td><td>게이트 인·아웃 시각·컨테이너 번호</td><td>부산항만공사·터미널 TOS 제휴</td><td>발행 차단</td></tr>
+    </tbody>
+  </table>
+  <p class="small">세 출처의 (금액, 수량, 일자)가 모두 일치해야 <span class="num">checks = 0b111</span>. 같은 B/L로 두 번 발행하는 것은
+    문서 해시 시드 충돌로 막힌다. 데모는 가상 응답이며, 1호 파일럿에서 실제 API 3종을 붙인다.</p>
+
+  <h2>신용 점수 (스코어카드 v0)</h2>
+  <table>
+    <thead><tr><th>요소</th><th>가중</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>화주 결제 이력</td><td class="r num">250</td><td>무연체 개월 수, 평균 결제일</td></tr>
+      <tr><td>3중 대조 일치</td><td class="r num">200</td><td>3/3 일치 시 만점</td></tr>
+      <tr><td>화주 신용등급</td><td class="r num">150</td><td>외부 평가사 등급(A0~D)</td></tr>
+      <tr><td>매출 집중도</td><td class="r num">100</td><td>단일 화주 의존도 역수</td></tr>
+      <tr><td>잔여 만기 패널티</td><td class="r num">−80</td><td>90일 초과 시</td></tr>
+      <tr><td>기본점</td><td class="r num">300</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div>
+      <h2>주요 위험과 대응</h2>
+      <table>
+        <thead><tr><th>위험</th><th>대응</th></tr></thead>
+        <tbody>
+          <tr><td>허위 인보이스</td><td>3중 대조 + 중복 발행 차단</td></tr>
+          <tr><td>화주 부도</td><td>에스크로 직접 입금, 질권, 등급 공시</td></tr>
+          <tr><td>관리자 키 탈취</td><td>멀티시그 2/3 + 타임락</td></tr>
+          <tr><td>개인정보</td><td>온체인 해시만, KYC는 오프체인 암호화</td></tr>
+          <tr><td>유동성</td><td>20~40일 단기물, 만기 전 장외 매도</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>규제 경로</h2>
+      <ul class="small">
+        <li><b>중개 주체</b> — 증권사 등 인가기관. BUDU는 기술 파트너(B2B2C).</li>
+        <li><b>제도 시행</b> — 2027-02-04 개정 전자증권법·자본시장법 시행 예정. 발행인 계좌관리기관·장외거래중개업 단계 도입.</li>
+        <li><b>자금세탁</b> — 특금법상 VASP 범위 검토(USDC 결제·커스터디).</li>
+        <li><b>투자자 보호</b> — 투자설명서·위험고지·일반투자자 한도.</li>
+      </ul>
+      <p class="note">본 문서는 법률 자문이 아니다. 출시 전 로펌 검토와 금융당국 사전 협의가 필요하다.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>보안: 프로그램 감사 전 실자금 미취급 원칙</span><span>06 / 09</span></div>
+</section>
+
+<!-- ============ 7. 사업 모델 ============ -->
+<section class="page">
+  <div class="sec-head"><div><p class="eyebrow">Business</p><h1>어떻게 돈을 버는가</h1></div><span class="no">07</span></div>
+
+  <h2>수익 구조</h2>
+  <table>
+    <thead><tr><th>항목</th><th>단가</th><th>누가 내나</th></tr></thead>
+    <tbody>
+      <tr><td>정산 수수료</td><td>유동화 금액의 0.3%</td><td>물류기업 (할인율에 포함)</td></tr>
+      <tr><td>발행 수수료</td><td>건당 10만 원 + 0.1%</td><td>물류기업</td></tr>
+      <tr><td>검증 API (B2B)</td><td>월 30만 원</td><td>은행·핀테크·보증기관</td></tr>
+    </tbody>
+  </table>
+
+  <h2>단위 경제 (건당)</h2>
+  <div class="kpi-row">
+    <div class="kpi"><div class="k">평균 액면</div><div class="v">6,000만</div><div class="n">원</div></div>
+    <div class="kpi"><div class="k">건당 수익</div><div class="v">34만</div><div class="n">원 (0.3%+0.1%+10만)</div></div>
+    <div class="kpi"><div class="k">획득 비용</div><div class="v">30만</div><div class="n">원 (방문 영업 1회)</div></div>
+    <div class="kpi"><div class="k">24개월 LTV</div><div class="v">3,264만</div><div class="n">원 (월 4건 가정)</div></div>
+  </div>
+  <p class="small">물류기업 20곳이 월 4건씩 쓰면 월 매출 2,720만 원, 연 3.3억 원. B2B 검증 API가 붙으면
+    같은 인프라로 매출이 두 배가 된다. 초기 비용은 Solana 트랜잭션(무시 가능), 서버, 검증 API 연동이다.</p>
+
+  <h2>경쟁 지형</h2>
+  <table>
+    <thead><tr><th>대안</th><th>강점</th><th>BUDU가 이기는 지점</th></tr></thead>
+    <tbody>
+      <tr><td>은행 외상매출 할인</td><td>낮은 금리, 신뢰</td><td>심사 3일·담보 불요·1만 원 단위</td></tr>
+      <tr><td>P2P 금융</td><td>빠른 실행</td><td>실물 채권·검증 데이터·낮은 금리</td></tr>
+      <tr><td>조각투자 플랫폼</td><td>소액 접근성</td><td>만기 14~40일 회전, 원리금 확정</td></tr>
+      <tr><td>STO 인프라 사업자</td><td>증권사 네트워크</td><td>부산항 특화 검증·데이터</td></tr>
+    </tbody>
+  </table>
+
+  <div class="band">
+    <h2>진입 전략</h2>
+    <p>부산항 배후단지 3개 구역에서 20곳을 직접 만나 1호 파일럿을 만든다. 첫 10건은 수수료를 받지 않고
+      정산 이력을 쌓는다. 그 이력이 다음 고객의 할인율을 낮추고, 그것이 영업의 무기가 된다.</p>
+  </div>
+
+  <div class="foot"><span>모든 시장 수치는 가정 기반 추정이며 실사로 보정한다</span><span>07 / 09</span></div>
+</section>
+
+<!-- ============ 8. 로드맵 ============ -->
+<section class="page">
+  <div class="sec-head"><div><p class="eyebrow">Roadmap</p><h1>해커톤 이후 12개월</h1></div><span class="no">08</span></div>
+
+  <table>
+    <thead><tr><th>기간</th><th>목표</th><th>산출물</th></tr></thead>
+    <tbody>
+      <tr><td><b>~2026.12.15</b></td><td>데모데이</td><td>웹 MVP, Anchor 프로그램, 기획서, 3분 데모</td></tr>
+      <tr><td><b>2027.01~03</b></td><td>실데이터 연결</td><td>홈택스 API·B/L EDI·터미널 데이터 3종 연동, Devnet 배포, 감사 착수</td></tr>
+      <tr><td><b>2027.04~06</b></td><td>1호 파일럿</td><td>물류기업 3곳·인보이스 30건, 증권사 1곳과 중개 구조 협의</td></tr>
+      <tr><td><b>2027.07~09</b></td><td>제도 대응</td><td>2027-02-04 시행 법령에 맞춘 발행인 계좌관리기관 파트너십</td></tr>
+      <tr><td><b>2027.10~12</b></td><td>확장</td><td>인천·광양항, 수산물·자동차부품으로 자산군 확대</td></tr>
+    </tbody>
+  </table>
+
+  <h2>이번 주에 끝내는 것</h2>
+  <ul>
+    <li>예선 제출 패키지: 프로젝트 소개 · 기획서(PDF) · 데모 링크 · 3분 영상</li>
+    <li>MVP 시연 리허설 3회, 발표 6분 + Q&amp;A 4분 대비</li>
+    <li>심사 예상 질문 12개 정리 (규제·신용·유동성·기술)</li>
+  </ul>
+
+  <h2>팀</h2>
+  <div class="card">
+    <h3>이주호 · 1인 참가 (기획·개발)</h3>
+    <p class="small">동아대학교 컴퓨터공학과(주전공)·금융학과(복수전공). 부산 북구 거주.
+      토스 앱인토스 미니앱을 직접 기획·출시·운영했고, 일본 교환학생 경험으로 해외 파트너 커뮤니케이션 가능.
+      금융과 개발을 함께 보는 것이 이 제품의 출발점이다.</p>
+    <p class="small muted">필요 역할: ① 부산 물류기업 네트워크(현장 인터뷰) ② 증권사 제도 파트너 ③ 보안 감사.
+      데모데이 이후 팀빌딩으로 채운다.</p>
+  </div>
+
+  <h2>심사 예상 질문</h2>
+  <table>
+    <thead><tr><th>질문</th><th>답변 요지</th></tr></thead>
+    <tbody>
+      <tr><td>증권사 없이 가능한가</td><td>아니다. B2B2C로 증권사가 중개 주체. BUDU는 인프라.</td></tr>
+      <tr><td>화주가 안 갚으면</td><td>에스크로 직접 입금·질권·신용 점수 공시. 손실은 투자자에게 고지.</td></tr>
+      <tr><td>왜 블록체인인가</td><td>규제 조건의 온체인 강제, T+0 정산, 소액 청약의 수수료 경제성.</td></tr>
+      <tr><td>데이터를 어떻게 얻나</td><td>홈택스 API는 사업자 인증으로, 터미널은 BPA 제휴로. 1호 파일럿에서 검증.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot"><span>BUDU · 2026.12.06</span><span>08 / 09</span></div>
+</section>
+
+<!-- ============ 9. 부록 ============ -->
+<section class="page">
+  <div class="sec-head"><div><p class="eyebrow">Appendix</p><h1>부록</h1></div><span class="no">09</span></div>
+
+  <h2>제출 패키지</h2>
+  <table>
+    <thead><tr><th>항목</th><th>내용</th><th>위치</th></tr></thead>
+    <tbody>
+      <tr><td>프로젝트 소개</td><td>한 문단 소개 + 핵심 기능 3개</td><td class="num">docs/PROJECT_INTRO.md</td></tr>
+      <tr><td>소개서(기획서)</td><td>본 문서</td><td class="num">docs/BUDU_기획서.pdf</td></tr>
+      <tr><td>링크</td><td>데모 사이트 · GitHub 저장소</td><td class="num">(배포 후 기입)</td></tr>
+      <tr><td>영상</td><td>45초 화면 시연 (내레이션 3분 대본 별도)</td><td class="num">demo/BUDU_데모_45초.mp4</td></tr>
+    </tbody>
+  </table>
+
+  <h2>데모 시나리오 요약</h2>
+  <ol class="small">
+    <li>대시보드 — 부산항 물류 인보이스 7건, 유동화 잔액 2.61억 원, 온체인 원장.</li>
+    <li>발행 — INV-2026-1206. 3중 대조 실행 → 3/3 일치 → 민트 생성.</li>
+    <li>투자 — 김서연 지갑으로 300만 원 청약. 매입가 2,976,370원, 수익 23,630원.</li>
+    <li>정산 — 화주 입금 5,400만 원 → 투자자 지급 · 수수료 · 잔액 분배 → 토큰 소각.</li>
+    <li>컴플라이언스 — KYC 미완료 지갑으로 전송 → <span class="num">RecipientKycRequired</span>로 실패.</li>
+  </ol>
+
+  <h2>참고 자료</h2>
+  <ul class="small">
+    <li>부산항만공사, 항만운영통계 — 부산항 컨테이너 처리실적 (2025년 2,488만 TEU).</li>
+    <li>해양수산부 보도자료 (2025-01-23) — 2024년 전국 항만 컨테이너 물동량 3,173만 TEU, 부산항 2,440만 TEU.</li>
+    <li>금융위원회 토큰증권 정책방향 보도 (2026-12-01) — 2027-02-04 전자증권법·자본시장법 시행 예정.</li>
+    <li>삼일PwC경영연구원 / BCG — 국내 토큰증권 시장 2024년 34조 원 → 2030년 367조 원 전망.</li>
+    <li>금융위원회, 「토큰증권 발행·유통 규율체계 정비방안」(2023-02).</li>
+    <li>Solana, Token-2022 Extensions 문서 (TransferHook, DefaultAccountState, PermanentDelegate).</li>
+  </ul>
+
+  <h2>면책</h2>
+  <p class="note">본 기획서는 부산 블록체인 해커톤 2026 예선 제출용으로 작성되었다. 기업명·금액·지갑 주소는
+    시나리오용 가상 데이터이며 실존 기업과 무관하다. 화면의 온체인 기록은 브라우저에서 계산한 시뮬레이션이고
+    실제 Solana 트랜잭션이 아니다. 시장 규모·금리·결제 주기는 현장 가정에 기반한 추정치로, 실사로 보정이 필요하다.
+    본 문서는 투자 권유가 아니며 법률·회계 자문을 대체하지 않는다.</p>
+
+  <div class="foot"><span>BUDU · 부산항 인보이스 STO · Track 01 Busan RWA</span><span>09 / 09</span></div>
+</section>
+
+</body>
+</html>
